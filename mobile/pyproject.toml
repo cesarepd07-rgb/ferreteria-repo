@@ -1,0 +1,25 @@
+[project]
+name = "ferreteria-movil"
+version = "0.1.0"
+description = "App movil offline de inventario - Ferreteria Multirrubro"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+    "httpx",
+]
+
+# main.py vive en la raiz de esta carpeta (mobile/), por eso no se define [tool.flet.app].path
+
+[tool.flet]
+org = "ve.edu.ferreteria"
+product = "Inventario Ferreteria"
+company = "Proyecto Academico IA"
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.ACCESS_NETWORK_STATE" = true
+
+# Android 9+ bloquea HTTP sin cifrar por defecto. Para la demo contra la API en la
+# red local (http://192.168.x.x:8000) se habilita. En produccion: usar HTTPS y quitar esto.
+[tool.flet.android.manifest_application]
+usesCleartextTraffic = "true"
